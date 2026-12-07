@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <stdlib.h>
 
 #define MAKS_PELANGGAN 200
 #define MAKS_TRANSAKSI 3000
@@ -20,8 +21,8 @@ struct transaksi
 
 struct pelanggan daftarPelanggan[MAKS_PELANGGAN] =
 {
-    {"Arul" , "Blok_h2_no_12"},
-    {"Azril" , "Blok_h4_no_3"}
+    {"arul" , "Blok h2 no 12"},
+    {"azril" , "Blok h4 no 3"}
 };
 
 struct transaksi daftarTransaksi[MAKS_TRANSAKSI] =
@@ -44,6 +45,19 @@ void hapusTransaksi () ;
 int pelangganBaru () ;
 int pelangganLama () ;
 
+int bacaAngka ()
+{
+    int n ;
+    while (scanf ("%d" , &n) != 1)
+    {
+        int c ;
+        while ((c = getchar ()) != '\n' && c != EOF) ;
+        if (c == EOF) exit (0) ;
+        printf ("Harus angka, ulangi : ") ;
+    }
+    return n ;
+}
+
 int main () 
 {
     int menu = 0 ;
@@ -59,7 +73,7 @@ int main ()
         printf ("6. Hapus Riwayat Transaksi\n") ;
         printf ("7. Keluar\n") ;
         printf ("Pilih dan Masukkan Nomor Menu = ") ;
-        scanf ("%d" , &menu) ;
+        menu = bacaAngka () ;
         
         if (menu == 1)
         {
@@ -99,11 +113,23 @@ int main ()
 
 int pelangganBaru () 
 {
-    printf ("\nKetik Nama Pelanggan :") ;
-    scanf ("%s" , daftarPelanggan[banyakPelanggan].namaPelanggan) ;
+    if (banyakPelanggan >= MAKS_PELANGGAN)
+    {
+        printf ("\nKapasitas Pelanggan Penuh\n") ;
+        return -1 ;
+    }
 
-    printf ("\nKetik Alamat Pelanggan : ") ;
-    scanf ("%s" , daftarPelanggan[banyakPelanggan].alamat) ;
+    printf ("\nKetik Nama Pelanggan (0 = kembali) : ") ;
+    scanf (" %49[^\n]" , daftarPelanggan[banyakPelanggan].namaPelanggan) ;
+    if (strcmp (daftarPelanggan[banyakPelanggan].namaPelanggan , "0") == 0)
+        return -1 ;
+
+    printf ("\nKetik Alamat Pelanggan (0 = kembali) : ") ;
+    scanf (" %49[^\n]" , daftarPelanggan[banyakPelanggan].alamat) ;
+    if (strcmp (daftarPelanggan[banyakPelanggan].alamat , "0") == 0)
+        return -1 ;
+    
+    return banyakPelanggan++ ;
 }
 
 int pelangganLama ()
@@ -115,26 +141,14 @@ int pelangganLama ()
     
     int noLama ;
     printf ("\nPilih Nomor Pelanggan : ") ;
-    scanf ("%d" , &noLama) ;
+    noLama = bacaAngka () ;
 
-    if (noLama == 0)
+        if (noLama < 1 || noLama > banyakPelanggan)
     {
-        if (noLama != 0)
-        {
-            printf ("Nomor Tidak Valid.\n") ;
-        } 
+        if (noLama != 0) printf ("Nomor tidak valid.\n") ;
         return -1 ;
     }
-
-    else if (noLama >= banyakPelanggan || noLama < 0) 
-    {
-        printf ("Nomor tidak valid.\n") ;
-        return -1 ;
-    }
-    else 
-    {
-        return -1 ;
-    }
+    return noLama - 1 ;
 }
 
 void tambahTransaksi ()
@@ -147,28 +161,78 @@ void tambahTransaksi ()
 
     else 
     {
-        int menuTransaksi ;
+        int menuTransaksi , id = -1 ;
+        
+        while (id == -1)
+        {
+            printf ("\nMenu Tambah Transaksi") ;
+            printf ("\n1. Pelanggan Baru.\n") ;
+            printf ("2. Pelanggan Lama.\n") ;
+            printf ("0. Kembali.\n") ;
+            printf ("pilih nomor menu : ") ;
+            
+            menuTransaksi = bacaAngka () ;
+            
+            if (menuTransaksi == 1 ) 
+            {
+                id = pelangganBaru () ;
+            }
+            else if (menuTransaksi == 2)
+            {
+                id = pelangganLama () ;
+            }
+            else if (menuTransaksi == 0)
+            {
+                return ;
+            }
+            else 
+            {
+                printf ("\nAngka No Valid, Silahkan Pilih Ulang Menu\n") ;
+                return ;
+            }
+            printf ("\n1. Pelanggan Baru.\n") ;
+        }
 
-        printf ("1. Pelanggan Baru.\n") ;
-        printf ("2. Pelanggan Lama.\n") ;
-        printf ("0. Kembali.\n") ;
-        printf ("pilih nomor menu :") ;
-        
-        scanf ("%d" , &menuTransaksi) ;
-        
-        if (menuTransaksi == 1 ) 
-        {
-            pelangganBaru () ;
-        }
-        else if (menuTransaksi == 2)
-        {
-            int id = pelangganLama () ;
-            printf ("id = %d\n" , id) ;
-        }
-        else 
+        if (id == -1)
         {
             return ;
         }
+
+        struct transaksi t ;
+        t.idPelanggan = id ;
+        
+        do 
+        {
+            printf ("\nTanggal (Contoh 20261207) : ") ;
+            t.tanggal = bacaAngka () ;
+            printf ("Ketik 0 jika ingin batal\n") ;
+
+            if (t.tanggal == 0)
+            {
+                return ;
+            }
+        }
+
+        while (t.tanggal / 10000 < 2000 ||
+        t.tanggal / 100 % 100 < 1 || t.tanggal / 100 % 100 > 12 ||
+        t.tanggal % 100 < 1 || t.tanggal % 100 > 31) ;
+
+        do 
+        {
+            printf ("\nJumlah Galon : ") ;
+            t.jumlahPesenan = bacaAngka () ;
+            printf ("Ketik 0 jika ingin batal\n") ;
+
+            if (t.jumlahPesenan == 0)
+            {
+                return ;
+            }
+        }
+
+        while (t.jumlahPesenan <= 0) ;
+
+        daftarTransaksi[banyakTransaksi++] = t ;
+        printf ("\nTersimpan! Total bayar = %d\n" , t.jumlahPesenan * harga) ;
     }
 }
 
@@ -200,7 +264,32 @@ void tampilkanTransaksi ()
 
 void rekapBulananPeringkat () { printf ("belum dibuat\n") ; }
 
-void cariPelanggan () { printf ("belum dibuat\n") ; }
+void cariPelanggan ()
+{
+    char kata[50] ;
+    int ketemu = 0 ;
+
+    printf ("\nKetik nama yang dicari : ") ;
+    scanf (" %49[^\n]" , kata) ;
+
+    for (int i = 0 ; i < banyakPelanggan ; i++)
+    {
+        if (strstr (daftarPelanggan[i].namaPelanggan , kata) != NULL)
+        {
+            int total = 0 ;
+            for (int j = 0 ; j < banyakTransaksi ; j++)
+            {
+                if (daftarTransaksi[j].idPelanggan == i)
+                    total += daftarTransaksi[j].jumlahPesenan ;
+            }
+            printf ("%s (%s) - total %d galon\n" , daftarPelanggan[i].namaPelanggan , daftarPelanggan[i].alamat , total) ;
+            
+            ketemu = 1 ;
+        }
+    }
+
+    if (!ketemu) printf ("Pelanggan tidak ditemukan.\n") ;
+}
 
 void editTransaksi () { printf ("belum dibuat\n") ; }
 
