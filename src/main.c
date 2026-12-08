@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include <time.h>
 #include <stdlib.h>
 
 #define MAKS_PELANGGAN 200
@@ -61,6 +60,7 @@ void urutkanTransaksi () ;
 
 int pelangganBaru () ;
 int pelangganLama () ;
+int search (char teks[] , char kata[]) ;
 
 int bacaAngka ()
 {
@@ -364,7 +364,7 @@ void cariPelanggan ()
 
     for (int i = 0 ; i < banyakPelanggan ; i++)
     {
-        if (strstr (daftarPelanggan[i].namaPelanggan , kata) != NULL)
+        if (search (daftarPelanggan[i].namaPelanggan , kata))
         {
             int total = 0 ;
             for (int j = 0 ; j < banyakTransaksi ; j++)
@@ -477,4 +477,18 @@ void urutkanTransaksi ()
         }
         daftarTransaksi[j + 1] = t ;
     }
+}
+
+int search (char teks[] , char kata[])
+{
+    for (int i = 0 ; teks[i] != '\0' ; i++)
+    {
+        int j = 0 ;
+        while (kata[j] != '\0' && teks[i + j] == kata[j])
+        {
+            j++ ;
+        }
+        if (kata[j] == '\0') return 1 ;
+    }
+    return 0 ;
 }
