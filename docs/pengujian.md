@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 | 1 | **Alur normal, pelanggan lama.** Menu `1, 2, 1, 20260630, 3`, lalu menu `2` | Muncul "Tersimpan! Total bayar = 24000". Menu 2 menampilkan 25 baris; baris terakhir: `25  30-06-2026  arul  3  Blok H2 no 12` | [isi] | Berhasil | |
 | 2 | **Alur normal, pelanggan baru dengan nama berspasi.** Menu `1, 1, Pelanggan Uji, Blok Z no 9, 20260701, 2`, lalu menu `4, Uji` | "Tersimpan! Total bayar = 16000". Pencarian menampilkan `Pelanggan Uji (Blok Z no 9) - total 2 galon` | [isi] | Berhasil | nama dan alamat memakai spasi |
-| 3 | **Belum ada data.** Hapus semua transaksi: menu `6`, nomor `1`, konfirmasi `1`, ulangi 24 kali. Lalu menu `2` | "Transaksi dihapus." muncul 24 kali, lalu menu 2 menampilkan "Belum ada transaksi." | [isi] | Berhail | cara cepat di bagian bawah |
+| 3 | **Belum ada data.** Hapus semua transaksi: menu `6`, nomor `1`, konfirmasi `1`, ulangi 24 kali. Lalu menu `2` | "Transaksi dihapus." muncul 24 kali, lalu menu 2 menampilkan "Belum ada transaksi." | [isi] | Berhasil | cara cepat di bagian bawah |
 | 4 | **Pencarian ditemukan.** Menu `4, arul`; ulangi dengan `4, epan` | `arul (Blok H2 no 12) - total 8 galon`; `epan bejo (Blok F4 no 6) - total 2 galon` | [isi] | Berhasil | `epan` membuktikan pencocokan sebagian nama |
 | 5 | **Pencarian tidak ditemukan.** Menu `4, zzz` | "Pelanggan tidak ditemukan." | [isi] | Berhasil | |
 | 6 | **Pengurutan dari urutan awal yang belum teratur.** Menu `1, 2, 1, 20260501, 1`, lalu menu `2` | Tanggal 01-05-2026 lebih lama dari semua data, tetapi dimasukkan paling akhir. Menu 2 menampilkan 25 baris: baris 1 = `01-05-2026  arul  1`, baris 2 = `04-05-2026  arul  2`, baris 25 = `29-06-2026  arul  1` | [isi] | Berhasil | membuktikan `urutkanTransaksi` |
