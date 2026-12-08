@@ -21,18 +21,34 @@ struct transaksi
 
 struct pelanggan daftarPelanggan[MAKS_PELANGGAN] =
 {
-    {"arul" , "Blok h2 no 12"},
-    {"azril" , "Blok h4 no 3"}
+    {"arul" , "Blok H2 no 12"},
+    {"azril" , "Blok H4 no 3"},
+    {"rizki" , "Blok A1 no 1"} ,
+    {"khaila" , "Blok B8 no 2"} ,
+    {"adel" , "Blok C3 no 3"} ,
+    {"muti" , "Blok D6 no 4"} ,
+    {"arga" , "Blok E9 no 5"} ,
+    {"epan bejo" , "Blok F4 no 6"} ,
+    {"marcel" , "Blok G7 no 7"} ,
+    {"siger" , "Blok H5 no 8"} ,
+    {"tasya" , "Blok I4 no 9"} ,
+    {"nakei" , "Blok J3 no 10"}
 };
 
 struct transaksi daftarTransaksi[MAKS_TRANSAKSI] =
 {
-    {0 , 20261212 , 2},
-    {1 , 20261213 , 1}
+    {0 , 20260504 , 2} , {1 , 20260506 , 1} , {2 , 20260507 , 2} ,
+    {3 , 20260511 , 4} , {0 , 20260512 , 1} , {4 , 20260515 , 2} ,
+    {5 , 20260518 , 1} , {1 , 20260520 , 2} , {6 , 20260522 , 9} ,
+    {2 , 20260524 , 2} , {7 , 20260526 , 1} , {0 , 20260529 , 2} ,
+    {3 , 20260602 , 2} , {8 , 20260603 , 1} , {1 , 20260605 , 2} ,
+    {9 , 20260608 , 4} , {0 , 20260610 , 2} , {4 , 20260612 , 1} ,
+    {2 , 20260615 , 2} , {6 , 20260618 , 2} , {5 , 20260620 , 2} ,
+    {7 , 20260623 , 1} , {3 , 20260626 , 2} , {0 , 20260629 , 1}
 };
 
-int banyakPelanggan = 2 ;
-int banyakTransaksi = 2 ;
+int banyakPelanggan = 12 ;
+int banyakTransaksi = 24 ;
 int harga = 8000 ;
 
 void tambahTransaksi () ;
@@ -41,6 +57,7 @@ void rekapBulananPeringkat () ;
 void cariPelanggan () ;
 void editTransaksi () ;
 void hapusTransaksi () ;
+void urutkanTransaksi () ;
 
 int pelangganBaru () ;
 int pelangganLama () ;
@@ -188,9 +205,7 @@ void tambahTransaksi ()
             else 
             {
                 printf ("\nAngka No Valid, Silahkan Pilih Ulang Menu\n") ;
-                return ;
             }
-            printf ("\n1. Pelanggan Baru.\n") ;
         }
 
         if (id == -1)
@@ -203,9 +218,8 @@ void tambahTransaksi ()
         
         do 
         {
-            printf ("\nTanggal (Contoh 20261207) : ") ;
+            printf ("\nTanggal (Contoh 20261207) (Ketik 0 jika ingin batal) : ") ;
             t.tanggal = bacaAngka () ;
-            printf ("Ketik 0 jika ingin batal\n") ;
 
             if (t.tanggal == 0)
             {
@@ -219,9 +233,8 @@ void tambahTransaksi ()
 
         do 
         {
-            printf ("\nJumlah Galon : ") ;
+            printf ("\nJumlah Galon (Ketik 0 jika ingin batal) : ") ;
             t.jumlahPesenan = bacaAngka () ;
-            printf ("Ketik 0 jika ingin batal\n") ;
 
             if (t.jumlahPesenan == 0)
             {
@@ -232,6 +245,7 @@ void tambahTransaksi ()
         while (t.jumlahPesenan <= 0) ;
 
         daftarTransaksi[banyakTransaksi++] = t ;
+        urutkanTransaksi () ;
         printf ("\nTersimpan! Total bayar = %d\n" , t.jumlahPesenan * harga) ;
     }
 }
@@ -262,7 +276,83 @@ void tampilkanTransaksi ()
     }
 }
 
-void rekapBulananPeringkat () { printf ("belum dibuat\n") ; }
+void rekapBulananPeringkat ()
+{
+    printf ("\nBulan (1-12, 0 = batal) : ") ;
+    int bulan = bacaAngka () ;
+
+    if (bulan == 0)
+    {
+        return ;
+    }
+    if (bulan < 1 || bulan > 12)
+    {
+        printf ("Bulan tidak valid.\n") ;
+        return ;
+    }
+
+    printf ("Tahun (Contoh 2026) : ") ;
+    int tahun = bacaAngka () ;
+
+    int total[MAKS_PELANGGAN] = {0} ;
+    int urut[MAKS_PELANGGAN] ;
+    int n = 0 ;
+    int semua = 0 ;
+
+    for (int i = 0 ; i < banyakTransaksi ; i++)
+    {
+        if (daftarTransaksi[i].tanggal / 100 == tahun * 100 + bulan)
+        {
+            total[daftarTransaksi[i].idPelanggan] += daftarTransaksi[i].jumlahPesenan ;
+            semua += daftarTransaksi[i].jumlahPesenan ;
+        }
+    }
+
+    for (int i = 0 ; i < banyakPelanggan ; i++)
+    {
+        if (total[i] > 0)
+        {
+            urut[n++] = i ;
+        }
+    }
+
+    if (n == 0)
+    {
+        printf ("\nTidak ada transaksi pada %02d-%04d.\n" , bulan , tahun) ;
+        return ;
+    }
+
+    for (int i = 1 ; i < n ; i++)
+    {
+        int id = urut[i] ;
+        int j = i - 1 ;
+        while (j >= 0 && total[urut[j]] < total[id])
+        {
+            urut[j + 1] = urut[j] ;
+            j-- ;
+        }
+        urut[j + 1] = id ;
+    }
+
+    printf ("\nRekap %02d-%04d\n" , bulan , tahun) ;
+    printf ("%-10s %-15s %-8s %s\n" , "Peringkat" , "Nama" , "Galon" , "Bayar") ;
+
+    int peringkat = 0 ;
+    for (int i = 0 ; i < n ; i++)
+    {
+        if (i == 0 || total[urut[i]] != total[urut[i - 1]])
+        {
+            peringkat = i + 1 ;
+        }
+        printf ("%-10d %-15s %-8d %d\n" ,
+                peringkat ,
+                daftarPelanggan[urut[i]].namaPelanggan ,
+                total[urut[i]] ,
+                total[urut[i]] * harga) ;
+    }
+
+    printf ("\nTotal bulan ini : %d galon, %d\n" , semua , semua * harga) ;
+}
 
 void cariPelanggan ()
 {
@@ -291,6 +381,100 @@ void cariPelanggan ()
     if (!ketemu) printf ("Pelanggan tidak ditemukan.\n") ;
 }
 
-void editTransaksi () { printf ("belum dibuat\n") ; }
+void editTransaksi ()
+{
+    if (banyakTransaksi == 0)
+    {
+        printf ("\nBelum ada transaksi.\n") ;
+        return ;
+    }
 
-void hapusTransaksi () { printf ("belum dibuat\n") ; }
+    tampilkanTransaksi () ;
+
+    printf ("\nNomor transaksi yang diedit (0 = batal) : ") ;
+    int no = bacaAngka () ;
+
+    if (no < 1 || no > banyakTransaksi)
+    {
+        if (no != 0) printf ("Nomor tidak valid.\n") ;
+        return ;
+    }
+
+    struct transaksi t = daftarTransaksi[no - 1] ;
+
+    do
+    {
+        printf ("\nTanggal baru (Contoh 20261207, 0 = batal) : ") ;
+        t.tanggal = bacaAngka () ;
+
+        if (t.tanggal == 0)
+        {
+            return ;
+        }
+    }
+    while (t.tanggal / 10000 < 2000 ||
+    t.tanggal / 100 % 100 < 1 || t.tanggal / 100 % 100 > 12 ||
+    t.tanggal % 100 < 1 || t.tanggal % 100 > 31) ;
+
+    do
+    {
+        printf ("\nJumlah Galon baru (0 = batal) : ") ;
+        t.jumlahPesenan = bacaAngka () ;
+
+        if (t.jumlahPesenan == 0)
+        {
+            return ;
+        }
+    }
+    while (t.jumlahPesenan <= 0) ;  
+    daftarTransaksi[no - 1] = t ;
+    urutkanTransaksi () ;
+    printf ("\nTransaksi diubah.\n") ;
+}
+
+void hapusTransaksi ()
+{
+    if (banyakTransaksi == 0)
+    {
+        printf ("\nBelum ada transaksi.\n") ;
+        return ;
+    }
+
+    tampilkanTransaksi () ;
+    printf ("\nNomor transaksi yang dihapus (0 = batal) : ") ;
+    int no = bacaAngka () ;
+
+    if (no < 1 || no > banyakTransaksi)
+    {
+        if (no != 0) printf ("Nomor tidak valid.\n") ;
+        return ;
+    }
+
+    printf ("Yakin hapus nomor %d? (1 = ya, 0 = batal) : " , no) ;
+    if (bacaAngka () != 1)
+    {
+        return ;
+    }
+
+    for (int i = no - 1 ; i < banyakTransaksi - 1 ; i++)
+    {
+        daftarTransaksi[i] = daftarTransaksi[i + 1] ;
+    }
+    banyakTransaksi-- ;
+    printf ("\nTransaksi dihapus.\n") ;
+}
+
+void urutkanTransaksi ()
+{
+    for (int i = 1 ; i < banyakTransaksi ; i++)
+    {
+        struct transaksi t = daftarTransaksi[i] ;
+        int j = i - 1 ;
+        while (j >= 0 && daftarTransaksi[j].tanggal > t.tanggal)
+        {
+            daftarTransaksi[j + 1] = daftarTransaksi[j] ;
+            j-- ;
+        }
+        daftarTransaksi[j + 1] = t ;
+    }
+}
