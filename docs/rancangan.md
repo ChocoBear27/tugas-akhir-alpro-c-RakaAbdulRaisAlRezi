@@ -1,6 +1,6 @@
 # Rancangan Program
 
-**Nama / Kelas:** Raka Abdul Rai Al Re / MKB 1A
+**Nama / Kelas:** Raka Abdul Rais Al Rezi / MKB 1A
 **Judul:** Pencatat Digital Pesanan Air Galon dan Peringkat Pelanggan Terbanyak per Bulan
 **Kode:** [`src/main.c`](../src/main.c)
 
