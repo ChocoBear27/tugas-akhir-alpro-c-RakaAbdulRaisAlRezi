@@ -147,10 +147,21 @@ gcc -Wall -Wextra src\main.c -o depot ; if ($?) { .\depot }
 if (strstr (daftarPelanggan[i].namaPelanggan , kata) != NULL)
 
 // Sesudah: pencocokan huruf demi huruf buatan sendiri
-if (mengandung (daftarPelanggan[i].namaPelanggan , kata))
+if (search (daftarPelanggan[i].namaPelanggan , kata))
 ```
-`mengandung` menggeser `kata` di sepanjang nama dan mencocokkan huruf satu per satu. Hasilnya dibandingkan dengan `strstr` pada 200.000 string acak dan sama semua.
+`search` menggeser `kata` di sepanjang nama dan mencocokkan huruf satu per satu. Hasilnya dibandingkan dengan `strstr` pada 200.000 string acak dan sama semua.
 
 **Keterbatasan yang tercatat.** Pencarian masih membedakan huruf besar dan kecil.
 
+---
+## Entri 9: 8 Desember 2026, Tahap 3 (Wawancara lanjutan dan keputusan rekap)
+ 
+**Pekerjaan.** Bertanya lagi kepada orang tua tentang kebutuhan rekap, karena Entri 3 menyimpulkan bahwa THR (setahun sekali) membutuhkan rekap periode yang lebih panjang, sedangkan program final baru merekap satu bulan.
+ 
+**Temuan.** Yang dibutuhkan adalah rekap **per bulan**: siapa saja pelanggan yang paling banyak memesan pada bulan itu. Orang tua mencatat hasil tiap bulan, lalu menghitung THR sendiri.
+ 
+**Keputusan dan perubahan.**
+- Kesimpulan Entri 3 tentang rekap periode tidak dipakai. Kode tetap merekap per bulan (`rekapBulananPeringkat`), dan tidak ada perubahan kode.
+- Usulan masalah disesuaikan: judul, bagian solusi, dan bukti empathize memakai "per bulan". Di bagian batasan ditambahkan bahwa program tidak menghitung total setahun maupun besaran THR.
+ 
 ---
