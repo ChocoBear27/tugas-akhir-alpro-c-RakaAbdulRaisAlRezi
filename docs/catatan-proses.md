@@ -164,4 +164,21 @@ if (search (daftarPelanggan[i].namaPelanggan , kata))
 - Kesimpulan Entri 3 tentang rekap periode tidak dipakai. Kode tetap merekap per bulan (`rekapBulananPeringkat`), dan tidak ada perubahan kode.
 - Usulan masalah disesuaikan: judul, bagian solusi, dan bukti empathize memakai "per bulan". Di bagian batasan ditambahkan bahwa program tidak menghitung total setahun maupun besaran THR.
  
+## Entri 10: 8 sampai 9 Desember 2026, Tahap 3 (Dokumentasi dan pengujian)
+ 
+**Pekerjaan.** Menyusun dan menyesuaikan dokumen hasil akhir: `laporan.md`, `pengujian.md`, `penggunaan-ai.md`, dan `README.md`. Pengujian memakai 13 kasus, termasuk validasi, kapasitas penuh, dan satu keterbatasan yang sudah diketahui.
+ 
+**Perubahan (sebelum dan sesudah).**
+- Judul: "...Pelanggan Terbanyak per **Periode**" menjadi "...per **Bulan**".
+- Sorting: "**Selection sort** menurun berdasarkan total galon pada periode yang dipilih" menjadi "**Insertion sort** ... pada bulan yang dipilih".
+- Batasan ditambah: tidak ada penyimpanan file, pencarian membedakan huruf besar dan kecil, dan program tidak menghitung total setahun maupun THR.
+ 
+**Hasil pengujian.** 13 dari 13 kasus yang berhasil, tidak ada kendala dalam pengujian akhir.
+ 
+## Entri 11: 9 Desember 2026, Tahap 3 (Video dan pengumpulan)
+ 
+**Pekerjaan.** Membuat video presentasi (maksimal 3 menit) dengan urutan dari dokumen tugas: masalah dan pengguna, demo (tambah, tampil, rekap, cari), kode inti (struct, array, fungsi, insertion sort, `search`), dan satu kendala (`bacaAngka`). Wajah dan suara sendiri. Video diunggah ke Gdrive dan tautannya ditaruh di `README.md`. Setelah itu membuat `.gitignore` berisi `*.exe`, memastikan `depot.exe` tidak ikut, mengunggah semua berkas ke repositori GitHub publik, dan memeriksa repositori serta tautan video dari jendela privat sebelum deadline.
+ 
+---
+ 
 ---
