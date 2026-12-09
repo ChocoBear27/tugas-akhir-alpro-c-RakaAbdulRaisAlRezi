@@ -5,7 +5,7 @@
 
 ## Pernyataan
 
-"Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah [...]; bagian yang terpengaruh adalah [...]; kontribusi saya adalah [...]; dan cara saya memeriksa hasilnya adalah [...]."
+"Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah hasil diskusi dalam merancang rancangan awal, Panduan dalam menghubungkan GitHub dengan laptop step by step, Analisis code saat code saya mengalami error dan membantu saya memperbaikinya, Membantu saya mendapatkan referensi code c yang saya perlukan, serta penyusunan kerangka format laporan dan skenario pengujian ; bagian yang terpengaruh adalah Memandu menyiapkan hal-hal non-kode sebelum mulai coding, Mengusulkan Fungsi bacaAngka agar code tidak mengalami error jika int diinput selain Angka, Membantu dalam pembuatan fungsi search buatan sendiri, dan Membantu mencatat dan merancang catatan-proses.md ; kontribusi saya adalah ; dan cara saya memeriksa hasilnya adalah [...]."
 
 ## Interaksi yang paling berpengaruh
 
