@@ -180,5 +180,3 @@ if (search (daftarPelanggan[i].namaPelanggan , kata))
 **Pekerjaan.** Membuat video presentasi (maksimal 3 menit) dengan urutan dari dokumen tugas: masalah dan pengguna, demo (tambah, tampil, rekap, cari), kode inti (struct, array, fungsi, insertion sort, `search`), dan satu kendala (`bacaAngka`). Wajah dan suara sendiri. Video diunggah ke Gdrive dan tautannya ditaruh di `README.md`. Setelah itu membuat `.gitignore` berisi `*.exe`, memastikan `depot.exe` tidak ikut, mengunggah semua berkas ke repositori GitHub publik, dan memeriksa repositori serta tautan video dari jendela privat sebelum deadline.
  
 ---
- 
----
